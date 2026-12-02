@@ -32,6 +32,7 @@
 #include <condition_variable>
 #include <filesystem>
 #include <iostream>
+#include <thread>
 #include <queue>
 
 #include <fmt/args.h>
@@ -783,7 +784,6 @@ static std::wstring c_format_message(const std::wstring &format, const KlyLogger
 	try {
 		if (!arguments && count != 0) throw fmt::format_error("Format arguments are null!");
 		fmt::dynamic_format_arg_store<fmt::wformat_context> store;
-
 		for (size_t index = 0; index < count; ++index) {
 			switch (const KlyLoggerFormatArg &argument = arguments[index]; argument.type) {
 				case KLY_LOGGER_FORMAT_SIGNED_INTEGER:
